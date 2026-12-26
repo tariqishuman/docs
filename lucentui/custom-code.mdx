@@ -14,9 +14,9 @@ theme file update.
 | --- | --- | --- |
 | Custom CSS | `<head>` | No; LucentUI adds `<style>` |
 | Custom JavaScript | Before `</body>` | No; LucentUI adds `<script>` |
-| Custom Head HTML | End of `<head>` | Yes, provide complete HTML |
-| Body Top HTML | Immediately after the body shell starts | Yes, provide complete HTML |
-| Body Bottom HTML | Before `</body>` | Yes, provide complete HTML |
+| Custom head HTML | End of `<head>` | Yes, provide complete HTML |
+| Body top HTML | Immediately after the body shell starts | Yes, provide complete HTML |
+| Body bottom HTML | Before `</body>` | Yes, provide complete HTML |
 
 The Homepage and Dashboard builders also provide a **Custom HTML** block for page-local
 markup.
@@ -86,5 +86,5 @@ known-good export or remove the corresponding `lucentui_custom_*` setting throug
 controlled database/admin recovery process. Clear caches afterward:
 
 ```bash
-php artisan optimize:clear
+sudo -u www-data php artisan optimize:clear
 ```

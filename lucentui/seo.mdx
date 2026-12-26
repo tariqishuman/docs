@@ -11,13 +11,13 @@ more specific metadata.
 
 | Field | Guidance |
 | --- | --- |
-| Default Page Title | Brand or storefront name used before page-specific titles |
-| Meta Description | Clear page summary; approximately 150–160 characters is a useful target |
-| Meta Keywords | Optional comma-separated legacy metadata |
-| Author / Company | Company name used in author metadata |
-| Robots | Choose index/follow behavior for the storefront |
-| Canonical URL Base | Complete production origin such as `https://billing.example.com` |
-| SEO / Browser Color | Browser chrome and theme-color accent |
+| Default page title | Added to every page title. Leave empty to use the site name |
+| Meta description | Page summary. Around 150 characters fits in a search result |
+| Meta keywords | Optional, separated with commas. Google ignores this field |
+| Author / company name | Company name used in author metadata |
+| Robots meta tag | Choose index/follow behavior for the storefront |
+| Canonical URL base | Complete production origin such as `https://billing.example.com` |
+| Address bar color | Colors the address bar on phones that support it |
 
 LucentUI appends the current request path to the canonical base. Leave the field empty to
 use Paymenter's configured application URL.
@@ -25,7 +25,8 @@ use Paymenter's configured application URL.
 ## Social sharing
 
 Upload a 1200×630 JPEG, PNG, or WebP Open Graph image. Product/page media can supply a
-fallback when no global image is configured. Choose a Summary or Summary Large Image card
+fallback when no global image is configured. Choose a small image beside the text or a large
+image above it
 and optionally add the Twitter/X account handle.
 
 <Warning>
@@ -56,6 +57,6 @@ custom code, which would duplicate events.
 
 ## Validate output
 
-Use browser page source—not only the inspector DOM—to check title, description, canonical,
+Use the browser's page source, not only the inspector, to check title, description, canonical,
 robots, Open Graph, and Twitter tags. Test a shared URL with the target platform's preview
 debugger after deployment.

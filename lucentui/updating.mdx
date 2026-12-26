@@ -54,10 +54,16 @@ LucentUI 3.0 updates use the same outer bundle and two inner ZIP files as a fres
   </Step>
 
   <Step title="Clear caches and verify">
+    Replace `www-data` if your web server uses another user.
+
     ```bash
     cd /var/www/paymenter
-    php artisan optimize:clear
+    chown -R www-data:www-data storage bootstrap/cache themes/lucentui public/lucentui
+    sudo -u www-data php artisan optimize:clear
     ```
+
+    Do not run artisan as root. Root would own the compiled views, and the site can then
+    fail with [`touch(): Utime failed`](/lucentui/troubleshoot).
 
     Reload the administrator panel and storefront. Confirm the version in
     `themes/lucentui/theme.php`, then test both color modes and critical client routes.
@@ -83,7 +89,7 @@ third number any more, so a copy labelled `3.0.0` belongs to 3.0.
 - The Editor follows the Paymenter permissions for viewing and updating Settings. An admin
   role without those permissions can no longer open or save it.
 - If you replaced the Editor files by hand instead of uploading the ZIP, also run
-  `php artisan app:extension:upgrade other LucentUIEditor 3.0.0`.
+  `sudo -u www-data php artisan app:extension:upgrade other LucentUIEditor 3.0.0`.
 
 ## Roll back
 
@@ -97,7 +103,7 @@ mv themes/lucentui themes/lucentui.failed
 mv themes/lucentui.backup themes/lucentui
 mv public/lucentui public/lucentui.failed
 mv public/lucentui.backup public/lucentui
-php artisan optimize:clear
+sudo -u www-data php artisan optimize:clear
 ```
 
 <Note>

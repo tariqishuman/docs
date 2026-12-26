@@ -11,9 +11,11 @@ to work around a theme or extension packaging problem.
 
 ```bash
 cd /var/www/paymenter
-php artisan optimize:clear
-php artisan view:cache
+sudo -u www-data php artisan optimize:clear
+sudo -u www-data php artisan view:cache
 ```
+
+Replace `www-data` if your web server uses another user. Do not run these as root.
 
 Then inspect the latest Laravel log entries:
 
@@ -22,6 +24,20 @@ tail -n 100 storage/logs/laravel.log
 ```
 
 <AccordionGroup>
+  <Accordion title="touch(): Utime failed: Operation not permitted" icon="lock">
+    Every page returns a server error and the log points to `BladeCompiler.php`. The compiled
+    views belong to root, or the theme files are dated in the future because the archive was
+    made in another time zone. Reset both as root:
+
+    ```bash
+    cd /var/www/paymenter
+    find themes/lucentui extensions/Others/LucentUIEditor -type f -exec touch {} +
+    php artisan optimize:clear
+    chown -R www-data:www-data storage bootstrap/cache themes/lucentui public/lucentui extensions/Others/LucentUIEditor
+    sudo -u www-data php artisan view:cache
+    ```
+  </Accordion>
+
   <Accordion title="Vite manifest not found" icon="file-circle-xmark">
     Confirm `public/lucentui/manifest.json` exists at the Paymenter root. Republish the
     prebuilt bundle from `themes/lucentui/public/lucentui`, clear caches, and hard-refresh.
@@ -29,7 +45,7 @@ tail -n 100 storage/logs/laravel.log
     ```bash
     mkdir -p public/lucentui
     cp -a themes/lucentui/public/lucentui/. public/lucentui/
-    php artisan optimize:clear
+    sudo -u www-data php artisan optimize:clear
     ```
   </Accordion>
 
@@ -54,7 +70,7 @@ tail -n 100 storage/logs/laravel.log
     confirm filenames match `public/lucentui/manifest.json`, then hard-refresh.
   </Accordion>
 
-  <Accordion title="Monthly Cost ring shows only a plain circle" icon="chart-pie">
+  <Accordion title="Costs this month ring shows only a plain circle" icon="chart-pie">
     Republish the current `public/lucentui` assets and hard-refresh the browser. The
     progress arc uses the active semantic primary color in both light and dark mode;
     seeing only the neutral track usually means an older compiled stylesheet is cached.
@@ -68,7 +84,7 @@ tail -n 100 storage/logs/laravel.log
   </Accordion>
 
   <Accordion title="Settings save but the storefront does not change" icon="floppy-disk">
-    Confirm `lucentui` is Paymenter's active theme and that you selected **Save Changes**.
+    Confirm `lucentui` is Paymenter's active theme and that you selected **Save changes**.
     Presets only change the form until saved. Clear application caches and test outside
     the private preview.
   </Accordion>

@@ -4,31 +4,32 @@ description: 'Configure product cards, category pages, spec shortcodes, checkout
 icon: 'cart-shopping'
 ---
 
-Use **LucentUI Editor → Products & Services** for catalogue presentation. Product names,
+Use **LucentUI Editor → Products & services** for catalogue presentation. Product names,
 prices, stock, configuration options, and provisioning behavior remain managed by
 Paymenter and installed server extensions.
 
-<Frame caption="Cloud VPS category using product spec shortcodes and a dark Lucent palette.">
+<Frame caption="A VPS category in the demo store. These descriptions are plain lists; shortcodes add an icon to each row.">
   <img
     src="/images/lucentui/product-cards.webp"
-    alt="LucentUI Cloud VPS category with search, billing period switch, availability badges, product cards, and specification rows"
+    alt="VPS category page with search, a monthly and annual switch, and three plan cards with specs, price, and an add to cart button"
   />
 </Frame>
 
 ## Product card styles
 
-The Editor includes six card presentations: Classic, Background, Icon Compact, Icon
-Right, Icon Top-Left, and Icon Top. All variants render the same pricing, stock, discount,
+The Editor includes six card presentations: Classic, Background, Compact, Image
+right, Image left, and Image above. All variants render the same pricing, stock, discount,
 CTA, cleaned description, and parsed specification data.
 
 ## Product behavior
 
-- **Direct Checkout** skips the product detail page.
-- **Show Starts at Label** controls the small price prefix.
-- **Show Category Image Banner** uses the category media as a wide header.
-- **Show Category Descriptions** controls text on subcategory cards.
-- **Full Description in the Banner** switches between complete formatted copy and a
-  compact excerpt.
+- **Direct checkout** opens checkout from the product card. Turn it off to show the product
+  page first.
+- **Show "starts at" label** controls the small text before the price.
+- **Show category image banner** uses the category image as a wide header.
+- **Show category descriptions** controls the category text.
+- **Full description in the banner** shows the complete text. Turn it off to cut it at 180
+  characters.
 
 ## Specification shortcodes
 
@@ -58,7 +59,7 @@ from the hardware specification list.
 ## Scoped icon mappings
 
 When two extensions reuse the same numeric value, a global ID is ambiguous. Add a scope
-in **Icon Mapping**:
+in **Icon mapping**:
 
 | Scope | Use |
 | --- | --- |

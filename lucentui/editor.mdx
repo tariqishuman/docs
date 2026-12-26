@@ -15,18 +15,20 @@ tabs are:
 
 | Tab | Controls |
 | --- | --- |
-| Colors | Default/forced theme, color presets, Lucent/Flat mode, glass intensity |
-| Typography & Layout | Fonts, base size, navbar/sidebar variants, cookie notice |
-| Navigation & Footer | Visibility, custom links, footer, social links, Discord |
-| Auth Pages | Localized copy for login, registration, recovery, verification, 2FA, logout |
+| Colors | Default and forced theme, presets, light and dark palettes, Lucent or Flat, glass |
+| Typography & layout | Fonts, base size, navbar and sidebar shape, display options, cookie notice |
+| Navigation & footer | Buttons, sidebar shortcuts, custom links, footer, social links, Discord |
+| Auth pages | Text for login, registration, recovery, 2FA, and logout |
 | Homepage | Ordered homepage block builder |
-| Multilingual Content | Legacy/global marketing copy using the active content language |
-| Dashboard | Presets and ordered client dashboard blocks |
-| Products & Services | Product cards, category behavior, service copy, icon mappings |
+| Dashboard | Layouts and ordered client dashboard blocks |
+| Products & services | Product cards, category behavior, service copy, icon mappings |
 | Background | Light and dark wallpapers, opacity, blur |
 | SEO | Metadata, social image, robots policy, analytics IDs |
 | Invoice PDF | Header, accent, dates, watermark, notes |
 | Advanced | Trusted custom CSS, JavaScript, and HTML injection |
+
+The rail on the left groups the same settings under Design, Content, and System. The
+**Content language** selector at the top sets the language you are editing in every tab.
 
 ## Draft preview behavior
 
@@ -41,12 +43,12 @@ switch between desktop, tablet, and mobile widths and between homepage and dashb
 
 Changes to colors and typography can update as CSS variables. Structural changes such
 as block order or variants refresh the preview frame. The preview does not make settings
-public until you select **Save Changes**.
+public until you select **Save changes**.
 
 ## Save, export, import, and reset
 
 <AccordionGroup>
-  <Accordion title="Save Changes" icon="floppy-disk">
+  <Accordion title="Save changes" icon="floppy-disk">
     Validates the current form, stores settings using the `lucentui_` prefix, clears
     relevant caches, and refreshes the preview. Use `Ctrl+S` or `Cmd+S` as a shortcut.
   </Accordion>
@@ -55,7 +57,8 @@ public until you select **Save Changes**.
     settings. Export before upgrades and before large layout changes.
   </Accordion>
   <Accordion title="Import" icon="upload">
-    Accepts JSON produced by Export and immediately replaces matching LucentUI settings.
+    Open the exported file and paste its contents. Import replaces matching LucentUI
+    settings immediately.
     Review the source and make a fresh export before importing third-party configuration.
   </Accordion>
   <Accordion title="Reset" icon="trash">
@@ -65,9 +68,14 @@ public until you select **Save Changes**.
 </AccordionGroup>
 
 <Warning>
-  A color preset or dashboard layout preset only changes the form until **Save Changes**
+  A color preset or dashboard layout preset only changes the form until **Save changes**
   is selected. Import and Reset are different: they write immediately after confirmation.
 </Warning>
+
+<Info>
+  The Editor follows Paymenter's permissions for viewing and updating Settings. A role that
+  can only view Settings does not see Save, Import, or Reset.
+</Info>
 
 ## Recommended first configuration
 
@@ -76,7 +84,7 @@ public until you select **Save Changes**.
     Save the initial defaults once, then export them. Keep this JSON as a known-good design.
   </Step>
   <Step title="Choose appearance and palette">
-    Select Lucent or Flat mode, apply a color strip preset, and verify light and dark preview.
+    Select Lucent or Flat mode, apply a theme preset, and verify light and dark preview.
   </Step>
   <Step title="Build the homepage and dashboard">
     Apply a starting preset, reorder blocks, and disable anything your business does not use.
@@ -91,7 +99,7 @@ public until you select **Save Changes**.
 
 <Columns cols={2}>
   <Card title="Appearance modes" icon="circle-half-stroke" href="/lucentui/appearance">
-    Understand Lucent glass, Flat UI, surface hierarchy, and user color preference.
+    Understand Lucent glass, Flat, surface styles, and user color preference.
   </Card>
   <Card title="Settings reference" icon="list" href="/lucentui/settings-reference">
     Find every Editor tab and the most important stored setting keys.

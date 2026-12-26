@@ -7,35 +7,41 @@ icon: 'gauge-high'
 The **Dashboard** tab uses the same stable block engine as the homepage, but exposes
 blocks designed for signed-in customer data.
 
-## Starting presets
+## Layouts
 
-Applying a preset replaces the block arrangement in the form. It is not permanent until
-you select **Save Changes**.
+A layout replaces the blocks in the form. Nothing is published until you select
+**Save changes**.
 
-| Preset | Composition |
+| Layout | Blocks, in order |
 | --- | --- |
-| Default | Alerts, greeting banner, stats, services, invoices, tickets, community |
-| Minimal | Compact greeting and figures with fewer panels |
-| Support-first | Tickets, community, and quick actions before billing |
-| Billing-first | Monthly cost visualization, invoices, and credits before services and support |
+| Default | Alerts, greeting banner, account figures, services, invoices, tickets, Discord panel |
+| Minimal | Compact greeting, inline alerts, account figures, services, invoices |
+| Support-first | Alerts, greeting with counters, quick actions, tickets, Discord panel, services, invoices |
+| Billing-first | Alerts, compact greeting, costs this month, account figures, invoices, services, tickets, Discord panel |
 
 ## Dashboard blocks
 
 | Block | Variants | Main controls |
 | --- | --- | --- |
-| Greeting Card | Banner, Compact, Stat Strip | Localized copy, artwork, clock/date, membership pill |
-| Alerts & Notices | Stack, Inline | Unpaid invoices, expiring services, 2FA, announcement, daily tips |
-| Stat Cards | Cards, Strip, Minimal | Services, invoices, tickets, credits |
-| Monthly Cost Overview | Radial, Bars | Localized title/subtitle, paid amount, recurring service count |
-| Active Services | List, Compact, Grid | Title, limit, sort, empty state, link text |
-| Unpaid Invoices | List, Compact | Title, limit, empty state, link text |
-| Support Tickets | List, Compact | Title, limit, empty state, link text |
-| Community Panel | Panel, Banner | Localized title/description, button, URL |
-| Quick Actions | Grid, Row | Reorderable icon, label, and URL items |
-| Features | Bento, Grid, Icon List, Alternating | Reusable marketing feature list |
+| Greeting | Banner, Compact, Strip | Headline, subtitle, side artwork, time-based greeting line, clock and date, length of membership, waving hand |
+| Alerts and notices | Stack, Inline | Unpaid invoices, expiring services, 2FA, announcement, tip of the day |
+| Account figures | Cards, Strip, Minimal | Services, invoices, tickets, credits |
+| Costs this month | Radial, Bars | Localized title/subtitle, paid amount, recurring service count |
+| Active services | List, Compact, Grid | Title, limit, sort, empty state, link text |
+| Unpaid invoices | List, Compact | Title, limit, empty state, link text |
+| Support tickets | List, Compact | Title, limit, empty state, link text |
+| Discord panel | Panel, Banner | Localized title/description, button, URL |
+| Quick actions | Grid, Row | Reorderable icon, label, and URL items |
+| Features | Lead, Grid, Two-column list, Alternating | Reusable feature list |
 | FAQ | Five homepage-compatible variants | Reusable questions and answers |
-| CTA | Band, Boxed, Split, Minimal | Copy, links, optional image |
-| Stats, Discord, Promo, Custom HTML | Shared homepage variants | Shared configuration model |
+| Call to action | Band, Boxed, Split, Single line | Copy, links, optional image |
+| Stats, Discord, Promo bar, Custom HTML | One variant each | Same fields as on the homepage |
+
+## Greeting line
+
+The line above the headline changes with the hour and the weekday. Turn off **Vary that
+line by hour and weekday** to show only good morning, afternoon, or evening. `:name` in the
+headline becomes the client's first name.
 
 ## Width and duplication
 
@@ -52,12 +58,12 @@ views with different titles or limits.
 
 Alerts can derive notices from unpaid invoices, services approaching expiry, and missing
 two-factor authentication. A manually configured announcement supports Markdown and one
-of four tones: Info, Success, Warning, or Critical. Daily tips rotate from the configured
-list.
+of four tones: Info, Success, Warning, or Critical. **Tip of the day** is off by default and
+shows one tip per day from your list.
 
-## Monthly cost overview
+## Costs this month
 
-The Monthly Cost Overview estimates a monthly recurring amount from active paid services,
+The **Costs this month** block estimates a monthly recurring amount from active paid services,
 normalizing daily, weekly, monthly, and yearly billing cycles. It separately shows pending
 invoice balances due through the end of the current month and paid invoices due within the
 month. Free and one-time plans are excluded from the recurring estimate.
@@ -78,6 +84,6 @@ Blocks should remain focused: increasing every limit or cloning many live-data b
 increase database work and reduce scanability.
 
 <Warning>
-  When the Greeting Card uses **Stat Strip**, disable a separate Stat Cards block unless
+  When the **Greeting** block uses the **Strip** variant, turn off the **Account figures** block unless
   repeating the same figures is intentional.
 </Warning>

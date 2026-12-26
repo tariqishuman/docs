@@ -19,29 +19,32 @@ of editing database rows directly.
 | Light palette | `primary`, `secondary`, `neutral`, `base`, `muted`, `inverted`, `background`, `background-secondary` |
 | Dark palette | The same roles prefixed with `dark-` |
 
-## Typography & Layout
+## Typography & layout
 
 | Area | Keys and defaults |
 | --- | --- |
 | Typography | `change_font_family=Figtree`, optional heading family, heading weight 700, base size 16 |
-| Navbar | Shape, left/centered content layout, full logo, credit/currency display |
-| Sidebar | `sidebar_variant=floating`; visitor-controlled wide/icon rail state |
+| Navbar | Shape, left or centered logo, full logo, credit/currency display |
+| Sidebar | `sidebar_variant=floating`; each client chooses open or collapsed |
 | Homepage | `disable_homepage=false` |
 | Cookie notice | Enabled, bottom-left, localized title/body/button |
 
-## Navigation & Footer
+## Navigation & footer
 
 - Navbar visibility: cart, notifications, and guest authentication actions.
+- Sidebar shortcuts: `sidebar_collapsed_icon=paymenter`, `sidebar_show_store`,
+  `sidebar_show_search`, `sidebar_show_quick_actions`, `sidebar_show_help`.
+- `buy_server_link=#services`, `help_link`, and `docs_link`.
 - `custom_nav_links`: ordered label, URL, and new-tab records.
 - `custom_sidebar_links`: ordered label, URL, icon, new-tab, and separator records.
 - Footer description, copyright, Paymenter badge, privacy, terms, support, and external
   control-panel URL.
 - Discord, GitHub, Twitter/X, Instagram, YouTube, and TikTok URLs.
-- Discord guild ID, section CTA, and fallback member text.
+- `discord_guild_id` and `discord_members_text`.
 
-## Auth Pages
+## Auth pages
 
-Localized fields cover the auth side-panel title/subtitle/testimonial, sign-in and OAuth
+Localized fields cover the side panel title, subtitle, and customer quote, sign-in and OAuth
 copy, registration steps, password mismatch/form errors, reset request/reset form, 2FA,
 password visibility and strength, plus the logout confirmation message.
 
@@ -51,19 +54,17 @@ password visibility and strength, plus the logout confirmation message.
 | --- | --- |
 | `homepage_blocks` | Ordered JSON list of homepage block instances |
 | `dashboard_blocks` | Ordered JSON list of dashboard block instances |
-| `buy_server_link` | Shared store/quick-action target |
-| `help_link` | Support and secondary-CTA fallback |
-| `docs_link` | Dashboard documentation target |
 
-Each block stores an ID, type, variant, enabled state, full/half width, and content.
+Each block stores an ID, type, variant, enabled state, width, and content. Half width
+applies on the dashboard only.
 Localized block fields store locale maps inside content.
 
-## Products & Services
+## Products & services
 
 | Setting | Default or purpose |
 | --- | --- |
-| Product Card Style | Classic/default visual variant |
-| Direct Checkout | Enabled |
+| Product card style | Classic/default visual variant |
+| Direct checkout | Enabled |
 | Show “Starts at” | Enabled |
 | Category image banner | Enabled |
 | Category descriptions | Enabled |
@@ -75,17 +76,17 @@ Localized block fields store locale maps inside content.
 
 - Uploaded light wallpaper and uploaded dark wallpaper.
 - Light URL and dark URL fallbacks.
-- Shared opacity from 0–100%.
-- Shared blur from 0–50 px.
+- Shared opacity from 0 to 100%, default 30.
+- Shared blur from 0 to 50 px, default 5.
 
 ## SEO and analytics
 
-Default page title, description, keywords, author, robots policy, canonical base, browser
-accent, Open Graph upload, Twitter card/handle, GA4 ID, GTM ID, and Meta Pixel ID.
+Default page title, description, keywords, author, robots policy, canonical base, address
+bar color, Open Graph upload, Twitter card/handle, GA4 ID, GTM ID, and Meta Pixel ID.
 
 ## Invoice PDF
 
-Header style, optional PDF accent, date format, paid watermark, thank-you message, notes
+Header style, optional PDF accent, date format, paid watermark, closing line, notes
 visibility, and plain-text notes.
 
 ## Advanced

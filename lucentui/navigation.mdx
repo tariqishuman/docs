@@ -4,12 +4,12 @@ description: 'Configure navbar, sidebar, command palette, custom links, and Disc
 icon: 'compass'
 ---
 
-Navigation settings live across **Typography & Layout** and **Navigation & Footer** in
+Navigation settings are in **Typography & layout** and **Navigation & footer** in
 LucentUI Editor.
 
 ## Navbar
 
-Choose a shape and alignment, then control whether the cart, notifications, and guest
+Choose a shape (Floating, Flat bar, Solid bar, or Line only) and a logo position, then control whether the cart, notifications, and guest
 authentication buttons appear. The theme preserves Paymenter's core routes and adds
 custom navbar links after the main links.
 
@@ -22,7 +22,11 @@ Each custom link supports:
 
 ## Authenticated sidebar
 
-Choose Floating or Docked sidebar shape. Custom sidebar links support the navbar fields
+Choose the Floating or Docked left shape. **Sidebar shortcuts** shows or hides the store
+shortcut, search, quick actions, and help card, and holds the store, docs, and help URLs.
+The docs link is hidden while its URL is empty.
+
+Custom sidebar links support the navbar fields
 plus a RemixIcon component name and an optional separator.
 
 ```text
@@ -42,7 +46,7 @@ browser and survives Livewire navigation and reloads.
 
 The open sidebar shows your store name, and your logo if you uploaded one. The collapsed
 sidebar shows the Paymenter mark. Pick another icon with **Collapsed sidebar icon** in
-**Navigation & Footer → Sidebar shortcuts**.
+**Navigation & footer → Sidebar shortcuts**.
 
 `Ctrl+K` or `Cmd+K` opens the command palette. It searches available navigation pages,
 services, invoices, tickets, and quick actions for the signed-in user. Guest pages do
@@ -50,13 +54,14 @@ not load the authenticated command data.
 
 ## Language and currency
 
-The navbar language control follows Paymenter's allowed languages. Enable **Show Currency
-Code in Language Pill** to display a compact value such as `EN | USD`.
+The navbar language control follows Paymenter's allowed languages. Turn on **Show currency
+beside the language** to display a compact value such as `EN | USD`.
 
 ## Discord section
 
-Provide the Discord Server ID and enable Discord's Server Widget to show live community
-data. If the widget is unavailable, LucentUI renders the configured fallback member text.
+Set the Discord link under **Social links**. To show who is online, turn on the widget in
+your Discord server settings and enter the **Discord server ID**. **Text without the
+widget** appears in the dashboard's Discord panel.
 
 <Warning>
   Treat URLs as production configuration. Test relative links, external control-panel

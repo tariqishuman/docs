@@ -23,7 +23,7 @@ four-language limit.
   </Step>
   <Step title="Translate each enabled locale">
     Switch **Content language**, edit the projected fields, preview that language, then
-    select **Save Changes** after all intended translations are present.
+    select **Save changes** after all intended translations are present.
   </Step>
 </Steps>
 
@@ -42,15 +42,20 @@ translation migration.
 
 ## Blocks and global copy
 
-Localized fields exist in three places:
+Localized fields exist in two places:
 
-- **Auth Pages** for authentication and logout copy.
-- **Multilingual Content** for global marketing fields retained for compatibility.
-- Homepage and dashboard block fields marked as localized.
+- **Auth pages** for authentication and logout copy.
+- Homepage and dashboard blocks, under **Text in this language**.
 
-Repeater rows such as individual FAQ answers, feature items, testimonials, and tips are
-currently stored as shared content unless the block field explicitly shows locale-aware
-editing.
+Rows such as FAQ answers, features, testimonials, tips, and quick actions keep their own
+text per language. Icons, images, URLs, and customer names are shared between languages.
+
+## Interface text
+
+Buttons, labels, and messages that are not Editor fields are translated in
+`themes/lucentui/lang`. English, German, French, and Indonesian are included. To add a
+language, copy `lang/en/lucentui.php` to `lang/{locale}/lucentui.php` inside the theme and
+translate the values.
 
 ## Disabled languages
 

@@ -4,7 +4,7 @@ description: 'Customize localized authentication copy and verify every account a
 icon: 'user-lock'
 ---
 
-The **Auth Pages** tab controls shared side-panel and helper copy for the complete
+The **Auth pages** tab controls shared side-panel and helper copy for the complete
 Paymenter authentication journey:
 
 - Sign in and OAuth provider actions
@@ -15,10 +15,16 @@ Paymenter authentication journey:
 - Two-factor authentication
 - Logout confirmation
 
+## Side panel
+
+The side panel has a title, a subtitle, and an optional customer quote with its author.
+The quote is hidden while the field is empty. Use a real quote from a real customer.
+
 ## Localized fields
 
 The global **Content language** selector at the top of LucentUI Editor controls the auth
-fields. Fill English first, then switch to each enabled Paymenter language.
+fields. Fill English first, then switch to each enabled Paymenter language. Empty fields
+use the translated default, which the Editor shows in grey.
 
 Dynamic placeholders such as `:provider` are part of the message contract. Preserve them
 in translations so the runtime provider name remains visible.

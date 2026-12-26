@@ -7,10 +7,10 @@ icon: 'house'
 The **Homepage** tab uses a block builder rather than a fixed list of section toggles.
 Each block has a stable ID, enabled state, variant, width, and content payload.
 
-<Frame caption="The same homepage configuration rendered with light-mode design tokens.">
+<Frame caption="The demo store homepage in light mode.">
   <img
     src="/images/lucentui/home-light.webp"
-    alt="LucentUI light-mode homepage with centered hero, floating navigation, and feature cards"
+    alt="Homepage in light mode with a large headline, two buttons, and three service categories with starting prices"
   />
 </Frame>
 
@@ -18,10 +18,12 @@ Each block has a stable ID, enabled state, variant, width, and content payload.
 
 - Drag blocks to change their order.
 - Expand a block to edit its content and variant.
-- Disable a block without deleting its configuration.
+- Turn off **Visible on the homepage** to hide a block and keep its content.
 - Clone a block to reuse a type with different content.
-- Choose full or half width where the block supports dashboard-style composition.
 - Switch the global content language to edit localized block fields.
+
+A new homepage starts empty. Select **Load starter blocks** to fill the form with a first
+arrangement. Sections without content of their own stay hidden until you fill them in.
 
 Switching variants preserves the shared content schema. A cloned block receives a new
 stable identifier when saved.
@@ -30,40 +32,45 @@ stable identifier when saved.
 
 <AccordionGroup>
   <Accordion title="Hero" icon="window-maximize">
-    Variants: Split Media, Centered, Split Actions, Full Bleed, and Minimal. Configure
-    badge, headline, rotating words, description, two CTAs, and optional media.
+    Variants: Split with an image, Centered, Split with category shortcuts, Full-bleed
+    cover, and Minimal. Configure an optional label, headline, rotating words, description, two CTAs, and optional media.
   </Accordion>
   <Accordion title="Features" icon="grid-2">
-    Variants: Bento, Grid, Icon List, and Alternating. Each item accepts an icon, title,
+    Variants: Lead, Grid, Two-column list, and Alternating. Each item accepts an icon, title,
     description, and optional image.
   </Accordion>
   <Accordion title="FAQ" icon="circle-question">
-    Variants: Accordion, Two Column, Grouped, Divider List, and Grid.
+    Variants: Centered accordion, Heading left with accordion right, Two columns, Numbered
+    list, and Card grid. The last two show every answer.
   </Accordion>
   <Accordion title="Testimonials" icon="quote-left">
-    Variants: Spotlight, Grid, Marquee, and Single Large.
+    Variants: Lead quote with two supporting, Card grid, Scrollable row, and One large
+    quote. The row moves only when visitors scroll it.
   </Accordion>
-  <Accordion title="Product Categories" icon="tags">
-    Variants: Cards, Featured List, Compact List, and Cover Grid. Content comes from
+  <Accordion title="Product categories" icon="tags">
+    Variants: Cards, Featured with a list, Compact list, and Cover grid. Content comes from
     Paymenter's category records.
   </Accordion>
-  <Accordion title="Pricing Table" icon="money-bill">
-    Renders plan tiers from a category slug and can highlight a product by name.
+  <Accordion title="Pricing table" icon="money-bill">
+    Shows the plans of one category with their specs, price, and billing period. Enter the
+    category slug, and optionally the name of the product to highlight.
   </Accordion>
-  <Accordion title="Stats Bar" icon="chart-simple">
-    Renders a divider strip. Values can use `{uptime}`, `{users}`, and `{services}`.
+  <Accordion title="Stats" icon="chart-simple">
+    A row of figures. `{users}` and `{services}` show live counts from your store.
   </Accordion>
   <Accordion title="Datacenters" icon="globe">
     Shows a location list, network capacity label, and optional status link.
   </Accordion>
-  <Accordion title="Discord Community" icon="discord" iconType="brands">
-    Combines marketing copy with live Discord widget data when configured.
+  <Accordion title="Discord" icon="discord" iconType="brands">
+    Shows your text, a join button, and the members online from Discord's widget. Set the
+    Discord URL first, because the block stays hidden without it.
   </Accordion>
-  <Accordion title="Promo Bar" icon="bullhorn">
+  <Accordion title="Promo bar" icon="bullhorn">
     Displays a compact message, optional coupon, countdown target, and link.
   </Accordion>
-  <Accordion title="Call to Action" icon="arrow-pointer">
-    Variants: Band, Boxed, Split, and Minimal with two configurable actions.
+  <Accordion title="Call to action" icon="arrow-pointer">
+    Variants: Band, Boxed, Split with an image, and Single line, with two buttons. A block
+    whose main button leads to registration is hidden for signed-in clients.
   </Accordion>
   <Accordion title="Custom HTML" icon="code">
     Inserts trusted raw HTML at a specific point in the homepage. Use only when a native

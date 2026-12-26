@@ -23,7 +23,7 @@ used by your server.
   <Step title="Open the release bundle">
     Extract `LucentUI-3.0-bundle.zip` on your computer. Keep the two inner ZIP files
     intact: the theme archive is extracted on the server, while the Editor archive is
-    uploaded through Paymenter. Read `INSTALLATION-GUIDE.md` for the portable copy of
+    uploaded through Paymenter. Read `README.md` for the portable copy of
     this workflow and use `PACKAGE-SHA256SUMS.txt` to verify both inner packages.
   </Step>
 
@@ -81,11 +81,17 @@ used by your server.
 
   <Step title="Activate the theme">
     Open Paymenter's administrator settings, find **Theme**, choose `lucentui`, and save.
-    Then clear framework caches from the Paymenter root:
+    Then give the files to the web server user and clear the caches. Replace `www-data`
+    if your server uses another user:
 
     ```bash
-    php artisan optimize:clear
+    cd /var/www/paymenter
+    chown -R www-data:www-data storage bootstrap/cache themes/lucentui public/lucentui
+    sudo -u www-data php artisan optimize:clear
     ```
+
+    Do not run artisan as root. Root would own the compiled views, and the site can then
+    fail with `touch(): Utime failed`.
   </Step>
 
   <Step title="Complete the smoke test">

@@ -11,11 +11,11 @@ Open **Invoice PDF** to configure its presentation.
 
 | Style | Result |
 | --- | --- |
-| Accent Line | White header with a primary-color border |
-| Colored | Primary-color header with light text |
-| Dark | Dark header with light text |
+| Accent line (default) | White header with a colored border |
+| Colored | Header in the accent color |
+| Dark | Dark header with white text |
 
-Set **PDF Accent Colour** to override the theme primary color for invoices only. Leave it
+Set **PDF accent color** to override the theme primary color for invoices only. Leave it
 empty to inherit the active LucentUI primary color.
 
 ## Layout and dates
@@ -31,7 +31,8 @@ Enable the paid watermark to place a diagonal **PAID** mark on paid invoices.
 
 ## Footer and terms
 
-Customize the thank-you message and optionally enable plain-text notes or payment terms.
+**Closing line** prints one line at the bottom, or nothing while it is empty. Turn on
+**Show notes / terms** to print plain-text notes or payment terms.
 Keep payment details concise and do not place secrets or private account credentials in
 global invoice notes.
 
