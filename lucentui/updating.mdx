@@ -19,7 +19,7 @@ LucentUI 3.0 updates use the same outer bundle and two inner ZIP files as a fres
   </Step>
 
   <Step title="Extract the downloaded bundle">
-    Open `LucentUI-3.0.0-bundle.zip` on your computer and keep both inner installation
+    Open `LucentUI-3.0-bundle.zip` on your computer and keep both inner installation
     ZIP files intact.
   </Step>
 
@@ -40,7 +40,7 @@ LucentUI 3.0 updates use the same outer bundle and two inner ZIP files as a fres
     Extract the new theme ZIP over `themes/lucentui`, then republish the bundled assets.
 
     ```bash
-    unzip -o /path/to/LucentUI-3.0.0-theme.zip -d /var/www/paymenter/themes
+    unzip -o /path/to/LucentUI-3.0-theme.zip -d /var/www/paymenter/themes
     mkdir -p /var/www/paymenter/public/lucentui
     cp -a /var/www/paymenter/themes/lucentui/public/lucentui/. \
       /var/www/paymenter/public/lucentui/
@@ -49,7 +49,7 @@ LucentUI 3.0 updates use the same outer bundle and two inner ZIP files as a fres
 
   <Step title="Upload the new Editor package">
     Use **Extensions → Available Extensions → Ready to Install / Upload → Upload
-    Extension** and select the new `LucentUIEditor-3.0.0-upload.zip`. Paymenter detects
+    Extension** and select the new `LucentUIEditor-3.0-upload.zip`. Paymenter detects
     the installed copy, replaces the extension files, and runs its update lifecycle.
   </Step>
 
@@ -63,6 +63,27 @@ LucentUI 3.0 updates use the same outer bundle and two inner ZIP files as a fres
     `themes/lucentui/theme.php`, then test both color modes and critical client routes.
   </Step>
 </Steps>
+
+## Version names
+
+Releases are named with two numbers: `3.0`, then `3.1`. The first number changes when an
+update needs work on your side, the second when it adds features or fixes. There is no
+third number any more, so a copy labelled `3.0.0` belongs to 3.0.
+
+## Coming from the first 3.0 build (3.0.0)
+
+- The Editor now lives at `/admin/editor`. The old address redirects there.
+- Homepage and dashboard blocks you already saved are not changed. If your homepage still
+  shows the sample testimonials or claims from the first 3.0 build, remove them in the
+  **Homepage** tab before you publish.
+- The color presets Ocean, Forest, Sunset, Midnight, Rose, Cyberpunk, Solarized, and Cherry
+  are gone. Colors you saved from them stay as they are.
+- Fields, buttons, and cards share one set of corners and heights, and the sidebar layout
+  is new. Check any custom CSS that targets them.
+- The Editor follows the Paymenter permissions for viewing and updating Settings. An admin
+  role without those permissions can no longer open or save it.
+- If you replaced the Editor files by hand instead of uploading the ZIP, also run
+  `php artisan app:extension:upgrade other LucentUIEditor 3.0.0`.
 
 ## Roll back
 

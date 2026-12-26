@@ -1,6 +1,6 @@
 ---
 title: 'Install LucentUI'
-description: 'Install the LucentUI 3.0 theme and Editor packages on Paymenter 1.5.8.'
+description: 'Install the LucentUI 3.0 theme and Editor packages on Paymenter 1.6.1.'
 icon: 'rocket'
 ---
 
@@ -9,18 +9,19 @@ contains compiled production assets, so Node.js is not required.
 
 ## Before you begin
 
-- Paymenter 1.5.8 is installed and working.
+- Paymenter 1.6.1 is installed and working. 1.5.8 is expected to work but was not
+  retested for this release.
 - The server runs PHP 8.3 or newer.
 - You have administrator permission to install extensions and change settings.
 - You can write to Paymenter's `themes`, `public`, `storage`, and `bootstrap/cache` paths.
-- You downloaded `LucentUI-3.0.0-bundle.zip` from your licensed source.
+- You downloaded `LucentUI-3.0-bundle.zip` from your licensed source.
 
 The commands below use `/var/www/paymenter` as the Paymenter root. Substitute the path
 used by your server.
 
 <Steps>
   <Step title="Open the release bundle">
-    Extract `LucentUI-3.0.0-bundle.zip` on your computer. Keep the two inner ZIP files
+    Extract `LucentUI-3.0-bundle.zip` on your computer. Keep the two inner ZIP files
     intact: the theme archive is extracted on the server, while the Editor archive is
     uploaded through Paymenter. Read `INSTALLATION-GUIDE.md` for the portable copy of
     this workflow and use `PACKAGE-SHA256SUMS.txt` to verify both inner packages.
@@ -42,7 +43,7 @@ used by your server.
 
     ```bash
     cd /var/www/paymenter
-    unzip /path/to/LucentUI-3.0.0-theme.zip -d themes
+    unzip /path/to/LucentUI-3.0-theme.zip -d themes
     ```
 
     Confirm that `/var/www/paymenter/themes/lucentui/theme.php` exists. A path such as
@@ -67,7 +68,7 @@ used by your server.
   <Step title="Upload LucentUI Editor">
     In Paymenter Admin, open **Extensions → Available Extensions → Ready to Install /
     Upload**, select **Upload Extension**, and upload
-    `LucentUIEditor-3.0.0-upload.zip`.
+    `LucentUIEditor-3.0-upload.zip`.
 
     Upload the ZIP itself. Its `LucentUIEditor.php` file must remain at the archive root
     for Paymenter to detect it.
